@@ -1,0 +1,44 @@
+// QuizClash — Prisma schema (source of truth for the data model).
+// SQLite: no enums, no scalar arrays — see docs/03 §2. `difficulty` is a
+// validated String union, `choices` is JSON (string[] of exactly 4).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        Int          @id @default(autoincrement())
+  name      String       @unique
+  questions Question[]
+  results   GameResult[]
+}
+
+model Question {
+  id           Int      @id @default(autoincrement())
+  category     Category @relation(fields: [categoryId], references: [id])
+  categoryId   Int
+  difficulty   String // "EASY" | "MEDIUM" | "HARD" — validated in DTO/seed (SQLite has no enums)
+  text         String
+  choices      Json // string[] of exactly 4 — SQLite has no scalar arrays
+  correctIndex Int // 0..3, index into choices
+
+  @@index([categoryId, difficulty])
+}
+
+model GameResult {
+  id         Int      @id @default(autoincrement())
+  playerName String
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId Int
+  score      Int
+  correct    Int
+  total      Int
+  createdAt  DateTime @default(now())
+
+  @@index([score])
+}

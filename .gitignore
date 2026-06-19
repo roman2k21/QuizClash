@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# env & secrets
+.env
+.env.local
+.env.*.local
+
+# database
+*.db
+*.db-journal
+prisma/dev.db
+prisma/dev.db-journal
+prisma/migrations/dev.db*
+
+# build artifacts
+dist/
+.next/
+out/
+build/
+
+# prisma generated client (regenerated on install/generate)
+**/generated/prisma/
+
+# test / coverage
+coverage/
+test-results/
+playwright-report/
+.playwright/
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / os
+.DS_Store
+*.tsbuildinfo
